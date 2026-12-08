@@ -414,17 +414,20 @@
 }
 
 body.theme-monochrome {
-    background: #fff !important;
+    background: radial-gradient(ellipse at 12% 8%, #fff 0, transparent 38%),
+        radial-gradient(ellipse at 88% 26%, #e8e8e8 0, transparent 34%),
+        #f4f4f4 !important;
     color: #171717 !important;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 body.theme-monochrome nav {
-    background: #fff !important;
+    background: rgba(255, 255, 255, 0.76) !important;
     background-image: none !important;
-    border-bottom: 1px solid #e5e5e5;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04) !important;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px) !important;
 }
 
 body.theme-monochrome [class*="bg-gradient"],
@@ -467,18 +470,21 @@ body.theme-monochrome [class*="border-blue-"] {
 
 body.theme-monochrome .challenge-card,
 body.theme-monochrome [class*="bg-gradient-to-br"] {
-    background: #fff !important;
-    border: 1px solid #e5e5e5;
+    background: rgba(255, 255, 255, 0.64) !important;
+    border: 1px solid rgba(255, 255, 255, 0.82);
     border-radius: 0.75rem;
-    box-shadow: none !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06) !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
 }
 
 body.theme-monochrome .challenge-card {
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 body.theme-monochrome .challenge-card:hover {
-    border-color: #999;
+    border-color: rgba(0, 0, 0, 0.2);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.1) !important;
     transform: translateY(-2px);
 }
 
@@ -495,10 +501,13 @@ body.theme-monochrome .challenge-solved::after {
     background: #f2f2f2;
 }
 
-body.theme-monochrome input {
+body.theme-monochrome input,
+body.theme-monochrome input[class*="bg-gray-"] {
     color: #171717 !important;
-    background: #fff !important;
-    border-color: #ccc !important;
+    background: rgba(255, 255, 255, 0.72) !important;
+    border-color: rgba(0, 0, 0, 0.14) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
 }
 
 body.theme-monochrome input:focus {
@@ -549,10 +558,11 @@ body.theme-monochrome .notification {
 
 body.theme-monochrome .notification {
     color: #171717;
-    background: #fff !important;
-    border: 1px solid #dedede;
+    background: rgba(255, 255, 255, 0.82) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-left: 4px solid #171717 !important;
-    backdrop-filter: none;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
 }
 
 body.theme-monochrome .notification.success,
@@ -575,8 +585,15 @@ body.theme-monochrome .flag-input.invalid {
 body.theme-monochrome .success-message,
 body.theme-monochrome .error-message {
     color: #171717;
-    background: #fff;
-    border-color: #dedede;
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+body.theme-monochrome #completion-message > div {
+    background: rgba(255, 255, 255, 0.72) !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
 }
 
 @media (prefers-reduced-motion: reduce) {
