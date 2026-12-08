@@ -31,7 +31,7 @@ function updateCompletedChallenges() {
     const progressText = document.getElementById('progress-text');
     
     if (progressBar && progressText) {
-        const totalChallenges = 6;
+        const totalChallenges = 7;
         const completedCount = Math.min(completedChallenges.length, totalChallenges);
         const progressPercentage = (completedCount / totalChallenges) * 100;
         
