@@ -1,3 +1,30 @@
+async function downloadImage(event) {
+    event.preventDefault();
+
+    const link = event.currentTarget;
+    const url = link.href;
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`Image download failed with status ${response.status}`);
+        }
+
+        const blob = await response.blob();
+        const downloadUrl = URL.createObjectURL(blob);
+        const downloadLink = document.createElement('a');
+        downloadLink.href = downloadUrl;
+        downloadLink.download = 'Cute-Cat.png';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+        URL.revokeObjectURL(downloadUrl);
+    } catch (error) {
+        showNotification('error', 'Could not download the image. Opening it directly instead.');
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+}
+
 function submitFlag(challenge) {
     const input = document.querySelector(`[data-challenge="${challenge}"]`);
     const flag = input.value.trim();
