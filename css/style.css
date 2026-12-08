@@ -516,6 +516,7 @@ body.theme-monochrome input:focus {
 }
 
 body.theme-monochrome button,
+body.theme-monochrome button[class*="text-white"],
 body.theme-monochrome a[class*="bg-gradient"] {
     color: #fff !important;
     background: #171717 !important;
